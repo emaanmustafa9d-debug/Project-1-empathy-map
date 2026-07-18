@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project 1 — The Empathy Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#1c2b2a;
+    --paper:#f2efe6;
+    --slate:#3d5a56;
+    --clay:#c1673f;
+    --line:#c9c2af;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    padding:60px 20px;
+  }
+
+  /* Cover */
+  .cover{
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    padding-bottom:60px;
+    margin-bottom:60px;
+  }
+  .cover .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:16px;
+  }
+  .cover h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:56px;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  .cover p{
+    color:var(--slate);
+    font-size:16px;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .cover .badge{
+    margin:30px auto 0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:6px 16px;
+    border-radius:20px;
+    display:inline-block;
+    letter-spacing:.06em;
+  }
+
+  .eyebrow-block{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .eyebrow-block::before{content:"";width:22px;height:1px;background:var(--slate);display:inline-block;}
+
+  h2.section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;
+    margin:0 0 6px;
+  }
+  .section-note{color:var(--slate);font-size:14px;margin-bottom:28px;max-width:560px;}
+
+  /* Scenario */
+  .scenario{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 28px;
+    margin-bottom:60px;
+    font-size:15px;
+    line-height:1.7;
+  }
+  .scenario b{color:var(--clay);}
+
+  /* Persona */
+  .persona{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:28px;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:24px;
+    margin-bottom:60px;
+    position:relative;
+  }
+  .persona::before{
+    content:"PERSONA";
+    position:absolute;
+    top:-14px;
+    left:28px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:3px 10px;
+    border-radius:2px;
+    letter-spacing:.08em;
+  }
+  .avatar{
+    width:120px;height:120px;
+    border-radius:50%;
+    background:linear-gradient(150deg,var(--slate),#7a9490);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Space Grotesk';font-size:34px;font-weight:700;
+    flex-shrink:0;
+  }
+  .persona h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:24px;
+    margin:0 0 2px;
+  }
+  .persona .role{
+    color:var(--clay);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    margin-bottom:14px;
+  }
+  .meta-row{
+    display:flex;
+    gap:28px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .meta-item{font-size:13px;}
+  .meta-item span{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--slate);
+    margin-bottom:2px;
+  }
+  .col2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px;}
+  .col2 h4{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--slate);
+    font-family:'IBM Plex Mono',monospace;
+    margin:0 0 8px;
+  }
+  .col2 ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;}
+
+  /* Empathy map */
+  .map{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    margin-bottom:36px;
+  }
+  .quad{
+    background:var(--card);
+    padding:24px;
+    min-height:150px;
+  }
+  .quad h4{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:16px;
+    margin:0 0 12px;
+  }
+  .quad h4 .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:#fff;
+    background:var(--slate);
+    padding:2px 6px;
+    border-radius:2px;
+    letter-spacing:.05em;
+  }
+  .quad.feels h4 .tag{background:var(--clay);}
+  .quad ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;}
+  .quad .quote{
+    font-style:italic;
+    color:var(--ink);
+    border-left:2px solid var(--line);
+    padding-left:10px;
+    margin:10px 0 0;
+    font-size:13.5px;
+  }
+
+  .insight{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:4px;
+    padding:26px 28px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:18px;
+    line-height:1.5;
+    margin-bottom:60px;
+  }
+  .insight .eyebrow-block{color:#a9c2bd;margin-bottom:10px;}
+  .insight .eyebrow-block::before{background:#a9c2bd;}
+
+  footer{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--slate);
+    text-align:center;
+    letter-spacing:.05em;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+  }
+
+  @media(max-width:600px){
+    .persona{grid-template-columns:1fr;}
+    .avatar{width:80px;height:80px;font-size:26px;}
+    .map{grid-template-columns:1fr;}
+    .col2{grid-template-columns:1fr;}
+    .cover h1{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="cover">
+    <div class="eyebrow">DecodeLabs · UI/UX Design Internship</div>
+    <h1>The Empathy Map</h1>
+    <p>Project 1 — understanding the time-poor professional before designing a single pixel of the fitness app.</p>
+    <div class="badge">PROJECT 1 · SUBMISSION</div>
+  </div>
+
+  <div class="eyebrow-block">The Brief</div>
+  <h2 class="section-title">Scenario</h2>
+  <p class="section-note">The problem we're designing for, before any UI work begins.</p>
+  <div class="scenario">
+    A fitness startup wants to launch an app for <b>busy office professionals</b> who struggle to find time to exercise. Their days are dominated by back-to-back meetings, long commutes, and desk-bound work, leaving little energy or motivation for traditional workouts. Before designing any screen, we need to understand who this person is and what's really stopping them — not just their schedule, but their mindset.
+  </div>
+
+  <div class="eyebrow-block">Step 1</div>
+  <h2 class="section-title">Persona</h2>
+  <p class="section-note">A specific person, not a generalized user group.</p>
+
+  <div class="persona">
+    <div class="avatar">PS</div>
+    <div>
+      <h3>Priya Sharma</h3>
+      <div class="role">Marketing Manager · Age 29</div>
+      <div class="meta-row">
+        <div class="meta-item"><span>Income</span>₹9 LPA</div>
+        <div class="meta-item"><span>Tech Literacy</span>Functional, impatient</div>
+        <div class="meta-item"><span>Location</span>Urban, long commute</div>
+      </div>
+      <div class="col2">
+        <div>
+          <h4>Goals</h4>
+          <ul>
+            <li>Relieve daily stress</li>
+            <li>Build a small movement habit</li>
+            <li>Feel less stiff by evening</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Frustrations</h4>
+          <ul>
+            <li>Back-to-back meetings, no free time</li>
+            <li>Apps assume 45+ min and a gym</li>
+            <li>Gamified UIs feel loud, childish</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario" style="margin-bottom:60px;">
+    <div class="eyebrow-block" style="margin-bottom:12px;">The Critical Distinction</div>
+    <b>Core goal: Mental Clarity (Stress Relief) — not Weight Loss (Vanity).</b> Priya isn't chasing a body-image outcome; she wants to feel less foggy, less tense, and more in control of her day. This distinction matters because it changes what "success" looks like in the app: short calming resets rather than calorie tracking or before/after progress photos.
+  </div>
+
+  <div class="eyebrow-block">Step 2</div>
+  <h2 class="section-title">Empathy Map</h2>
+  <p class="section-note">External facade (Says, Does) versus internal reality (Thinks, Feels).</p>
+
+  <div class="map">
+    <div class="quad says">
+      <h4><span class="tag">SAYS</span> Outward</h4>
+      <div class="quote">"I just don't have time to work out."</div>
+      <div class="quote">"I'll start next Monday."</div>
+    </div>
+    <div class="quad does">
+      <h4><span class="tag">DOES</span> Observable</h4>
+      <ul>
+        <li>Drinks 3–4 coffees a day</li>
+        <li>Skips lunch, eats at her desk</li>
+        <li>Sits 8+ hours with no movement</li>
+      </ul>
+    </div>
+    <div class="quad thinks">
+      <h4><span class="tag">THINKS</span> Private</h4>
+      <div class="quote">"I'm falling behind my peers."</div>
+      <div class="quote">"I feel unhealthy but don't know where to start."</div>
+    </div>
+    <div class="quad feels">
+      <h4><span class="tag">FEELS</span> State at 6 PM</h4>
+      <ul>
+        <li>Guilt</li>
+        <li>Burnout</li>
+        <li>Physical stiffness</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="eyebrow-block">Step 3</div>
+  <h2 class="section-title">Design Insight</h2>
+  <p class="section-note">Turning research into a direction for the next project.</p>
+  <div class="insight">
+    Because Priya has zero spare time and low patience for complex interfaces, the app must offer short, desk-friendly exercises with a calm, non-gamified design — not full workouts requiring a gym.
+  </div>
+
+  <footer>DECODELABS · UI/UX INTERNSHIP · BATCH 2026 · PROJECT 1</footer>
+</div>
+
+</body>
+</html>
